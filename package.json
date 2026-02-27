@@ -1,0 +1,60 @@
+{
+  "name": "zenithboard",
+  "version": "1.0.0",
+  "description": "Your personal command center - Task and project management by Zenith ⚡",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm start",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "electron": "npm run build && ELECTRON_DISABLE_SANDBOX=1 ./node_modules/.bin/electron .",
+    "electron:dev": "NODE_ENV=development ELECTRON_DISABLE_SANDBOX=1 concurrently \"npm run server\" \"npm run client\" \"sleep 5 && ./node_modules/.bin/electron .\"",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "com.zenith.zenithboard",
+    "productName": "ZenithBoard",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "client/dist/**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/node_modules/*.d.ts",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}"
+    ],
+    "extraResources": [
+      {
+        "from": "server/",
+        "to": "server/",
+        "filter": ["**/*", "!node_modules/**/*"]
+      }
+    ],
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility",
+      "icon": "electron/icons"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  },
+  "keywords": ["task-management", "productivity", "zenith", "electron"],
+  "author": "Zenith ⚡",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^36.3.1",
+    "electron-builder": "^26.0.12"
+  }
+}
